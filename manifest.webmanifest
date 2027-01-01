@@ -1,0 +1,14 @@
+{
+  "name": "Plan de nage",
+  "short_name": "Plan de nage",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#064d66",
+  "theme_color": "#064d66",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

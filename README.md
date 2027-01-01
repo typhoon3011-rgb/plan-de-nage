@@ -14,6 +14,8 @@ App web de natation pour téléphone : elle génère un programme progressif sel
 
 Tout tient dans `index.html`, sans installation ni compilation : ouvre le fichier dans un navigateur.
 
+Pour l'iPhone, héberge le dossier en HTTPS (GitHub Pages par exemple), ouvre l'adresse dans Safari, puis Partager > Sur l'écran d'accueil. L'app s'ouvre alors en plein écran et marche sans réseau, sauf les vidéos.
+
 ## Données
 
 Hors de Claude, le suivi est gardé dans le navigateur (`localStorage`), sur un seul appareil. Effacer les données du navigateur efface le suivi. Dans Claude, il est enregistré sur le compte.

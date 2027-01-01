@@ -5,6 +5,11 @@
 <title>Plan de nage</title>
 <meta name="claude:search" content="Application d'entraînement natation pour téléphone : on indique son niveau, sa distance cible, son délai, ses séances par semaine et son matériel, et elle génère un programme progressif. Séances à suivre au bord du bassin avec minuteur de repos, fiches d'exercices animées avec vidéos, journal de suivi, fichiers pour montre Garmin. Style bassin vu de dessus, bleu piscine. Coach de natation, plan type Runna pour nageurs.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Plan de nage">
+<meta name="theme-color" content="#064d66">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#04222f);--ink:light-dark(#06303f,#e9f8fc);--mute:light-dark(#47697a,#9cc3d1);--line:light-dark(#cfe3ea,#17475a);--soft:light-dark(#e3f5fa,#0a3344);--pool:light-dark(#12a9cf,#0b7d9e);--deep:light-dark(#064d66,#02161f);--btn:light-dark(#064d66,#7fe0f5);--btnk:light-dark(#fff,#04222f);--red:light-dark(#d4321a,#ff7a63);--h:"Barlow Condensed","Arial Narrow",sans-serif}
@@ -281,6 +286,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.id==='wksel')
   const s=cur().find(s=>!doneOf(plan.week,s.i));ui.log={id:Date.now().toString(36),w:plan.week,s:s?s.i:null,title:s?s.n:'Séance Garmin',effort:3,note:'Importée de Garmin',...r};ui.back='suivi';ui.v='log';draw();toast(s?`Associée à « ${s.n} ». Vérifie les chiffres avant d’enregistrer.`:'Vérifie les chiffres avant d’enregistrer.')}catch(x){toast(x.message==='sport'?'Ce fichier n’est pas une activité de natation.':'Fichier illisible : choisis un .fit ou un .tcx sorti du .zip.')}t.value=''}});
 setInterval(()=>{const q=ui.pl;if(ui.v!=='play'||!q?.until)return;const r=Math.ceil((q.until-Date.now())/1000);if(r<=0){q.until=0;draw()}else{const c=$('#cd');if(c)c.textContent=r}},250);
 addEventListener('hashchange',route);
+if(!window.claude&&'serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{}); // marche sans réseau
 function start(d){if(d?.ui)ui={...ui,...d.ui};else{const h=location.hash.slice(1);if(T[h])ui.v=h}draw();connect()}
 window.claude?.hot?.snapshot?.(()=>({ui}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
